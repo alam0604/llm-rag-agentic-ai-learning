@@ -1,5 +1,7 @@
 # 01 · Foundations — How LLMs Actually Work
 
+> 🆕 **Updated 2026-11-22:** refreshed the context-window ranges for 2026 models and added nanochat (nanoGPT's README now marks it deprecated). All other content re-checked and still current.
+
 > **Level:** Basic → Medium · **Time:** ~1 week · **Code:** [`src/ailearn/attention.py`](../src/ailearn/attention.py), [`src/ailearn/tokenizer.py`](../src/ailearn/tokenizer.py) · **Tests:** [`tests/test_attention.py`](../tests/test_attention.py)
 
 ## Learning goals
@@ -67,7 +69,7 @@ tok.tokens("lowest")   # -> ['lowest'] or ['low', 'est'] depending on merges lea
 
 **Why you care:**
 - 💰 **Cost** — APIs bill per input and output token.
-- 📏 **Context window** — the maximum tokens per request (prompt + answer). Ranges from ~8k to 1M+ tokens depending on the model.
+- 📏 **Context window** — the maximum tokens per request (prompt + answer). In 2026, hosted frontier models typically offer **200k to 1M+** tokens (a few advertise up to 10M), while small local models are often still 8k–128k. A bigger window is not free: you pay for every token you send, and quality on facts buried mid-context can drop, so retrieval (RAG) still matters.
 - 🐛 **Weird failures** — "how many r's in strawberry?" is hard because the model sees tokens like `str`/`awberry`, not letters. Code, numbers, and non-English languages often use more tokens.
 
 👉 Try it: [Tiktokenizer playground](https://tiktokenizer.vercel.app/) — paste a SQL query and a Hindi sentence and compare token counts.
@@ -236,5 +238,5 @@ Encoder-style (bi-encoder) models such as sentence-transformers/BGE/E5 — they 
 - 🎥 [3Blue1Brown — But what is a GPT?](https://www.youtube.com/watch?v=wjZofJX0v4M) · [Attention in transformers, visually explained](https://www.youtube.com/watch?v=eMlx5fFNoYc)
 - 🎥 [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) · [Let's build GPT from scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) · [Let's build the GPT tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) · [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI)
 - 🧪 [Transformer Explainer (interactive)](https://poloclub.github.io/transformer-explainer/) · [LLM Visualization in 3D — bbycroft](https://bbycroft.net/llm)
-- 💻 [nanoGPT](https://github.com/karpathy/nanoGPT) · [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch)
+- 💻 [nanochat](https://github.com/karpathy/nanochat) (Karpathy's full-stack successor: tokenizer → pretrain → SFT → chat UI) · [nanoGPT](https://github.com/karpathy/nanoGPT) (still the clearest minimal GPT, but its README now marks it as old and deprecated) · [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch)
 - 📄 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [InstructGPT (RLHF)](https://arxiv.org/abs/2203.02155) · [DPO](https://arxiv.org/abs/2305.18290)
