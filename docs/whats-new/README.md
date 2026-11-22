@@ -4,4 +4,4 @@ On the first weekly update of every month, the repo adds a digest here: the mont
 
 | Month | Digest |
 |---|---|
-| _first digest arrives with the December 2026 update_ | |
+| November 2026 | [2026-11.md](2026-11.md): GPT-6.2, Claude Fable 5.2, Gemini 4 Hydrogen, Microsoft Ignite (Microsoft IQ, Foundry IQ graphs, HorizonDB), Databricks Genie Ontology, agentic RAG over SQL + text |
