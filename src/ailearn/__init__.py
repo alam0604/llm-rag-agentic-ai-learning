@@ -13,6 +13,7 @@ bm25        : classic keyword ranking (sparse retrieval)
 hybrid      : Reciprocal Rank Fusion (RRF) of dense + sparse results
 rag         : an end-to-end RAG pipeline with a pluggable LLM
 agent       : a ReAct-style tool-using agent with a scripted/mock LLM
+supervisor  : a LangGraph multi-agent supervisor (SQL / docs / ops workers, handoffs, approval)
 evaluation  : retrieval metrics (recall@k, precision@k, MRR, nDCG) + groundedness
 llm         : LLM interface, a deterministic MockLLM, and optional real-API adapters
 """

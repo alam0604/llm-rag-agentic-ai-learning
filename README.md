@@ -33,10 +33,10 @@
 <table align="center">
   <tr>
     <td align="center" width="16%">📘<br/><b><big>10</big></b><br/><sub>lessons</sub></td>
-    <td align="center" width="16%">🔬<br/><b><big>7</big></b><br/><sub>deep dives</sub></td>
-    <td align="center" width="16%">🧪<br/><b><big>112</big></b><br/><sub>tests</sub></td>
+    <td align="center" width="16%">🔬<br/><b><big>8</big></b><br/><sub>deep dives</sub></td>
+    <td align="center" width="16%">🧪<br/><b><big>124</big></b><br/><sub>tests</sub></td>
     <td align="center" width="16%">🛠️<br/><b><big>12</big></b><br/><sub>projects</sub></td>
-    <td align="center" width="16%">📝<br/><b><big>34+</big></b><br/><sub>quiz Qs</sub></td>
+    <td align="center" width="16%">📝<br/><b><big>41+</big></b><br/><sub>quiz Qs</sub></td>
     <td align="center" width="16%">🌱<br/><b><big>+1</big></b><br/><sub>topic / week</sub></td>
   </tr>
 </table>
@@ -98,6 +98,7 @@ flowchart TB
 | 5 | [**Evaluation & observability**](docs/deep-dives/05-evaluation-and-observability.md) | LLM-as-judge, RAGAS, DeepEval, Langfuse, eval gates in CI |
 | 6 | [**MCP hands-on**](docs/deep-dives/06-mcp-hands-on.md) | build, test and secure an MCP server (SDK 2.x) |
 | 7 | [**Math & Python prerequisites**](docs/deep-dives/07-prerequisites-math-and-python.md) | vectors, cosine, softmax, sizing maths, Pydantic, async, pytest |
+| 8 | [**Multi-agent supervisor**](docs/deep-dives/08-multi-agent-supervisor.md) 🆕 | supervisor + SQL/docs/ops sub-agents, `Command` handoffs, parallel fan-out, approval, hop limits |
 
 ## 🧪 Learn from code that actually runs
 
@@ -128,6 +129,7 @@ Everything in [`src/ailearn/`](src/ailearn) is written from scratch to be **read
 
 `agent.py` — ReAct + safe tools<br/>
 `graph_agent.py` — LangGraph agent<br/>
+`supervisor.py` — multi-agent supervisor<br/>
 `api.py` — FastAPI + SSE + approvals<br/>
 `mcp_server.py` — MCP server
 
@@ -194,7 +196,7 @@ flowchart LR
 
 ```
 ├── docs/                 # 10 lessons
-│   ├── deep-dives/       # 7 in-depth guides
+│   ├── deep-dives/       # 8 in-depth guides
 │   └── whats-new/        # monthly digests
 ├── src/ailearn/          # from-scratch library (read these!)
 ├── tests/                # pytest suite, all offline

@@ -260,7 +260,7 @@ flowchart TB
 
 ⚠️ **Gotcha (proved by `test_subgraph_as_node`):** if parent and subgraph share an append-reducer key, adding the subgraph directly as a node returns its **whole** list, and the parent appends it again, causing duplicates. Fix: call the subgraph inside a wrapper node and return only the new items, or give the subgraph its own state schema and map keys in and out.
 
-Handoffs: worker agents can return `Command(goto="other_agent", graph=Command.PARENT)` to pass control to a sibling. Packages like `langgraph-supervisor` / `langgraph-swarm` provide ready-made patterns. Learn the manual version first.
+Handoffs: worker agents can return `Command(goto="other_agent", graph=Command.PARENT)` to pass control to a sibling. Packages like `langgraph-supervisor` / `langgraph-swarm` provided ready-made patterns (LangChain now says `langgraph-supervisor` is no longer actively maintained and recommends the subagents pattern). Learn the manual version first: **[Deep Dive 8 · Multi-agent supervisor](08-multi-agent-supervisor.md)** builds one end to end with tests.
 
 ---
 

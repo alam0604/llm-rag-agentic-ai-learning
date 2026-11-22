@@ -13,7 +13,6 @@ This file drives the repo's **weekly automatic update**. Each run takes the **to
 -->
 
 ## 🧭 Planned (built in this order)
-- [ ] **Multi-agent supervisor in LangGraph** — supervisor + SQL/docs/ops sub-agents, handoffs, scripted-LLM tests (`src/ailearn/supervisor.py`)
 - [ ] **Text-to-SQL deep dive** — semantic layer / metric definitions, schema retrieval for 100s of tables, execution-accuracy eval harness with a public dataset
 - [ ] **Guardrails & prompt-injection defense** — input/output filters, injection test suite of malicious docs, Llama Guard / content-safety APIs, code + tests
 - [ ] **Semantic caching** — embedding-similarity cache with TTL and ACL scoping, `LLM`-interface class + tests
@@ -33,3 +32,4 @@ This file drives the repo's **weekly automatic update**. Each run takes the **to
 
 ## ✅ Done
 <!-- The weekly run moves finished items here with the date and a link. -->
+- [x] **Multi-agent supervisor in LangGraph** — 2026-11-22 → [Deep Dive 8](docs/deep-dives/08-multi-agent-supervisor.md) · [`supervisor.py`](src/ailearn/supervisor.py) · [`test_supervisor.py`](tests/test_supervisor.py)
