@@ -64,27 +64,29 @@ class ScriptedLLM:
 class OpenAICompatibleLLM:  # pragma: no cover - needs network + key
     """pip install openai. For Ollama: base_url='http://localhost:11434/v1', api_key='ollama'."""
 
-    def __init__(self, model: str = "gpt-4o-mini", base_url: str | None = None, api_key: str | None = None,
-                 temperature: float = 0.0):
+    def __init__(self, model: str = "gpt-6-luna", base_url: str | None = None, api_key: str | None = None,
+                 temperature: float | None = 0.0):
+        """``temperature=None`` omits the parameter (some hosted reasoning models reject it)."""
         from openai import OpenAI
         self.client = OpenAI(base_url=base_url, api_key=api_key or os.getenv("OPENAI_API_KEY"))
         self.model, self.temperature = model, temperature
 
     def complete(self, prompt: str) -> str:
+        extra = {} if self.temperature is None else {"temperature": self.temperature}
         r = self.client.chat.completions.create(
-            model=self.model, temperature=self.temperature,
-            messages=[{"role": "user", "content": prompt}])
+            model=self.model, messages=[{"role": "user", "content": prompt}], **extra)
         return r.choices[0].message.content
 
 
 class AnthropicLLM:  # pragma: no cover - needs network + key
     """pip install anthropic; export ANTHROPIC_API_KEY=..."""
 
-    def __init__(self, model: str = "claude-sonnet-4-5", max_tokens: int = 1024):
+    def __init__(self, model: str = "claude-sonnet-5-6", max_tokens: int = 4096):
         import anthropic
         self.client, self.model, self.max_tokens = anthropic.Anthropic(), model, max_tokens
 
     def complete(self, prompt: str) -> str:
         r = self.client.messages.create(model=self.model, max_tokens=self.max_tokens,
                                         messages=[{"role": "user", "content": prompt}])
-        return r.content[0].text
+        # Claude 5.6 models always think, so the first block can be a thinking block.
+        return "".join(b.text for b in r.content if b.type == "text")

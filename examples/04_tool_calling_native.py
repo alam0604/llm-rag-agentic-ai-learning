@@ -32,7 +32,7 @@ messages = [{"role": "user", "content": "Did pl_ingest_sales succeed last night?
 
 # 3) The agent loop
 for _ in range(5):
-    resp = client.chat.completions.create(model="gpt-4o-mini", messages=messages, tools=tools)
+    resp = client.chat.completions.create(model="gpt-6-luna", messages=messages, tools=tools)
     msg = resp.choices[0].message
     messages.append(msg)
     if not msg.tool_calls:

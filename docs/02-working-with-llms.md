@@ -2,6 +2,8 @@
 
 > **Level:** Basic → Medium · **Time:** ~1 week · **Code:** [`src/ailearn/llm.py`](../src/ailearn/llm.py), [`examples/04_tool_calling_native.py`](../examples/04_tool_calling_native.py)
 
+> 🆕 **Updated 2026-12-27:** model IDs refreshed (`claude-sonnet-4-5` was retired on 30 Nov 2026; `gpt-4o-mini` shuts down on 14 Jan 2027). The OpenAI examples now use the Responses API (`responses.create` / `responses.parse`), and §4 shows Claude's native structured outputs (`messages.parse`, GA). Claude 5.6 models always think, which changes how you read the response (see §2).
+
 ## Learning goals
 - Call hosted and local models through an API.
 - Choose a model (closed vs open weights, size, cost, latency).
@@ -42,29 +44,42 @@ flowchart LR
     API --> R["Response:<br/>content / tool_calls<br/>usage: input_tokens, output_tokens<br/>stop_reason"]
 ```
 
-**OpenAI-compatible (works with OpenAI, Azure OpenAI, Ollama, vLLM, Groq, Together…):**
+**OpenAI (Responses API):**
 ```python
 from openai import OpenAI
-client = OpenAI()  # for Ollama: OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+client = OpenAI()
+r = client.responses.create(
+    model="gpt-6-luna",  # check the models page; names change every few months
+    instructions="You are a senior data engineer. Answer in <=3 bullet points.",
+    input="When should I use a Delta MERGE instead of overwrite?")
+print(r.output_text, r.usage)
+```
+
+**OpenAI-compatible Chat Completions (Azure OpenAI, Ollama, vLLM, Groq, Together…):** the older `chat.completions` shape is still the common denominator for local servers and other providers.
+```python
+from openai import OpenAI
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")  # local Ollama
 r = client.chat.completions.create(
-    model="gpt-4o-mini", temperature=0,
+    model="llama3.1", temperature=0,
     messages=[
         {"role": "system", "content": "You are a senior data engineer. Answer in <=3 bullet points."},
         {"role": "user", "content": "When should I use a Delta MERGE instead of overwrite?"},
     ])
 print(r.choices[0].message.content, r.usage)
 ```
+> ⚠️ Some hosted reasoning models reject or ignore sampling parameters such as `temperature`. Send them only when the model's docs say they're supported.
 
 **Anthropic (Claude):**
 ```python
 import anthropic
 client = anthropic.Anthropic()
 r = client.messages.create(
-    model="claude-sonnet-4-5", max_tokens=500,
+    model="claude-sonnet-5-6", max_tokens=4000,
     system="You are a senior data engineer. Answer in <=3 bullet points.",
     messages=[{"role": "user", "content": "When should I use a Delta MERGE instead of overwrite?"}])
-print(r.content[0].text, r.usage)
+print("".join(b.text for b in r.content if b.type == "text"), r.usage)
 ```
+> ⚠️ On Claude Opus 5.6 / Sonnet 5.6, thinking is always on (a request that turns it off returns an error). The response can start with a thinking block, so read the `text` blocks instead of `r.content[0]`, and leave room in `max_tokens`, which covers thinking too.
 
 **Run locally for free with [Ollama](https://ollama.com/):**
 ```bash
@@ -135,8 +150,8 @@ Issue: "order_amount has values of 9,999,999 in 12 rows" ->
 ## 4. Structured output (JSON) — critical for engineers
 
 Never regex-parse free text if you can avoid it. Options, from strongest to weakest:
-1. **Native structured outputs** with a JSON schema (OpenAI `response_format`, Anthropic tool-use schemas, Gemini `response_schema`).
-2. **Tool calling** where the "tool" is just your schema.
+1. **Native structured outputs** with a JSON schema: OpenAI `text_format` / `response_format`, Anthropic `output_config.format` (GA; the beta `output_format` request field is deprecated), Gemini `response_format` with a schema.
+2. **Tool calling** where the "tool" is just your schema (Anthropic: `strict: true` tools).
 3. **Prompted JSON** + validation + retry.
 
 ```python
@@ -150,12 +165,23 @@ class DQIssue(BaseModel):
     suggested_fix: str
 
 client = OpenAI()
-r = client.beta.chat.completions.parse(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "orders.amount has negative values in 0.3% of rows"}],
-    response_format=DQIssue)
-issue: DQIssue = r.choices[0].message.parsed   # validated Python object
+r = client.responses.parse(
+    model="gpt-6-luna",
+    input="orders.amount has negative values in 0.3% of rows",
+    text_format=DQIssue)
+issue: DQIssue = r.output_parsed   # validated Python object
 ```
+
+The same with Claude: the SDK turns the Pydantic model into `output_config.format` and validates the reply.
+```python
+import anthropic
+r = anthropic.Anthropic().messages.parse(
+    model="claude-sonnet-5-6", max_tokens=4000,
+    messages=[{"role": "user", "content": "orders.amount has negative values in 0.3% of rows"}],
+    output_format=DQIssue)
+issue: DQIssue = r.parsed_output
+```
+Check the stop reason before trusting the parse: a refusal or hitting `max_tokens` can still cut a response short.
 
 Library options: [Pydantic](https://docs.pydantic.dev/), [Instructor](https://python.useinstructor.com/), [Outlines](https://github.com/dottxt-ai/outlines) (constrained decoding for local models).
 
@@ -166,7 +192,7 @@ Library options: [Pydantic](https://docs.pydantic.dev/), [Instructor](https://py
 ```
 cost = input_tokens × price_in + output_tokens × price_out
 ```
-Example: a RAG call with 2,500 input tokens and 300 output tokens at $0.15 / $0.60 per 1M tokens
+Example: a RAG call with 2,500 input tokens and 300 output tokens at an illustrative small-model price of $0.15 / $0.60 per 1M tokens (look up today's prices; frontier models cost tens of times more)
 = 2,500×0.15/1e6 + 300×0.60/1e6 = **$0.000555** per question → ~$555 per 1M questions.
 
 Latency ≈ *time-to-first-token* + output_tokens / tokens-per-second. **Output tokens dominate latency** — ask for concise answers.
@@ -203,5 +229,7 @@ Simple classification/extraction, strict data-privacy requirements, offline envi
 - 📖 [Prompt Engineering Guide (promptingguide.ai)](https://www.promptingguide.ai/)
 - 📖 [Anthropic prompt engineering docs](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview) · [Anthropic interactive courses (GitHub)](https://github.com/anthropics/courses)
 - 📖 [OpenAI Cookbook](https://cookbook.openai.com/)
+- 📖 Structured outputs: [OpenAI guide](https://developers.openai.com/api/docs/guides/structured-outputs) · [Claude guide](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Gemini guide](https://ai.google.dev/gemini-api/docs/interactions/structured-output)
+- 🗓️ Model retirements: [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations) · [Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
 - 🎓 [DeepLearning.AI — ChatGPT Prompt Engineering for Developers & other short courses](https://www.deeplearning.ai/short-courses/)
 - 🎓 [Microsoft — Generative AI for Beginners (21 lessons)](https://github.com/microsoft/generative-ai-for-beginners)

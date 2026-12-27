@@ -38,7 +38,7 @@ context = "\n\n".join(f"[{i+1}] (source: {m['source']})\n{d}"
 # ---- generate ----
 llm = OpenAI(base_url=os.getenv("OPENAI_BASE_URL"))
 msg = llm.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"), temperature=0,
+    model=os.getenv("MODEL", "gpt-6-luna"),
     messages=[
         {"role": "system", "content": "Answer ONLY from the context. Cite sources like [1]. "
                                       "If the answer is not in the context, say you don't know."},

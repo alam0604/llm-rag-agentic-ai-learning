@@ -72,7 +72,7 @@ def _demo_db():
 def create_app(llm: LLM | None = None, conn=None, rag=None, action_executor=None) -> FastAPI:
     if llm is None and os.getenv("USE_REAL_LLM"):
         from .llm import OpenAICompatibleLLM
-        llm = OpenAICompatibleLLM(model=os.getenv("MODEL", "gpt-4o-mini"), base_url=os.getenv("OPENAI_BASE_URL"))
+        llm = OpenAICompatibleLLM(model=os.getenv("MODEL", "gpt-6-luna"), base_url=os.getenv("OPENAI_BASE_URL"))
     graph = build_graph(llm or _DemoLLM(), conn or _demo_db(), rag=rag, action_executor=action_executor)
     app = FastAPI(title="Data Platform Agent", version="1.0")
 
