@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import sys
 from collections import Counter, deque
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -298,9 +299,9 @@ def _read_only_authorizer(action, *_args):
 
 
 def _clear_hooks(conn: sqlite3.Connection) -> None:
-    try:
-        conn.set_authorizer(None)        # Python 3.11+
-    except TypeError:                     # pragma: no cover - Python 3.10
+    if sys.version_info >= (3, 11):
+        conn.set_authorizer(None)         # clearing is supported from Python 3.11
+    else:                                 # pragma: no cover - on 3.10 None would deny everything
         conn.set_authorizer(lambda *a: sqlite3.SQLITE_OK)
     conn.set_progress_handler(None, 0)
 

@@ -23,6 +23,8 @@ Newest first. Weekly automated updates follow [EVOLUTION.md](EVOLUTION.md).
 - BIRD's mini-dev README lists only `db_id`/`question`/`evidence`/`SQL`, so the loader treats `difficulty` and `question_id` as optional.
 - Digest window is 23 Nov – 27 Dec (no run happened between 22 Nov and today). Gemini was left out: Google's changelog had no December entries, and the only mention found was Databricks listing "Gemini Helium".
 
+- Follow-up fix in the same run: the first push failed CI on Python 3.10, where `set_authorizer(None)` leaves a deny-all callback instead of clearing it. Hooks are now cleared with a version check, and the suite was re-run locally on 3.10 and 3.13 (147 passed on both) before pushing again. A statement cached before guarding is still refused (SQLite re-prepares statements when the authorizer changes).
+
 **Skipped / needs attention**
 - `gpt-4o-mini` still appears in prose and snippets in docs/10, Deep Dives 01, 02, 03 and 05. Those are outside this week's rotation and will need updating before the **14 Jan 2027** shutdown, either in their rotation turn or by hand (search the repo for `gpt-4o-mini`).
 - The link checker can't reach most external hosts from the cloud sandbox (reported as warnings). New external links came from this week's research, not from HEAD checks.
