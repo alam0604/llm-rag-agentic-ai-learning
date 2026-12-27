@@ -13,7 +13,6 @@ This file drives the repo's **weekly automatic update**. Each run takes the **to
 -->
 
 ## 🧭 Planned (built in this order)
-- [ ] **Text-to-SQL deep dive** — semantic layer / metric definitions, schema retrieval for 100s of tables, execution-accuracy eval harness with a public dataset
 - [ ] **Guardrails & prompt-injection defense** — input/output filters, injection test suite of malicious docs, Llama Guard / content-safety APIs, code + tests
 - [ ] **Semantic caching** — embedding-similarity cache with TTL and ACL scoping, `LLM`-interface class + tests
 - [ ] **GraphRAG hands-on** — build a lineage/knowledge graph with NetworkX from table metadata, multi-hop questions vs vector RAG, code + tests
@@ -32,4 +31,5 @@ This file drives the repo's **weekly automatic update**. Each run takes the **to
 
 ## ✅ Done
 <!-- The weekly run moves finished items here with the date and a link. -->
+- [x] **Text-to-SQL deep dive** — 2026-12-27 → [Deep Dive 9](docs/deep-dives/09-text-to-sql.md) · [`text_to_sql.py`](src/ailearn/text_to_sql.py) · [`test_text_to_sql.py`](tests/test_text_to_sql.py) · [`examples/05_text_to_sql_eval.py`](examples/05_text_to_sql_eval.py)
 - [x] **Multi-agent supervisor in LangGraph** — 2026-11-22 → [Deep Dive 8](docs/deep-dives/08-multi-agent-supervisor.md) · [`supervisor.py`](src/ailearn/supervisor.py) · [`test_supervisor.py`](tests/test_supervisor.py)

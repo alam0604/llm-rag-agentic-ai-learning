@@ -2,6 +2,31 @@
 
 Newest first. Weekly automated updates follow [EVOLUTION.md](EVOLUTION.md).
 
+## 2026-12-27 — Weekly update: text-to-SQL · refresh 02 · December digest
+
+**Added**
+- [Deep Dive 9 · Text-to-SQL you can trust](docs/deep-dives/09-text-to-sql.md): why text-to-SQL fails in production, a semantic layer (prompt context and a deterministic compiler), schema retrieval over hundreds of tables (table cards, sample values, synonyms, FK expansion, schema recall), a three-layer read-only guard, a generate → execute → repair loop, execution-accuracy evaluation on Spider/BIRD-format data, a worked example, and a Databricks (metric views, Genie knowledge store, trusted assets, benchmarks) / Fabric (data agents) mapping. 8 quiz questions, 5 exercises.
+- [`src/ailearn/text_to_sql.py`](src/ailearn/text_to_sql.py): `introspect_sqlite`, `SchemaRetriever`, `SemanticLayer` (`find` / `prompt_block` / `compile` with BFS join paths), `execute_readonly` (shape check + `sqlite3` authorizer + progress-handler budget + row cap), `TextToSQL`, `load_examples` (Spider `query` and BIRD `SQL`/`evidence`/`difficulty`), `results_match`, `execution_accuracy`, `schema_recall`, plus a demo star schema with decoy tables and a 6-question BIRD-format dev set. Standard library only.
+- [`tests/test_text_to_sql.py`](tests/test_text_to_sql.py): 23 offline tests (`ScriptedLLM`). **147 tests total.**
+- [`examples/05_text_to_sql_eval.py`](examples/05_text_to_sql_eval.py): offline demo over 203 tables; `--dataset/--db-root` scores a downloaded BIRD mini-dev or Spider dev set with a real model (not run in CI).
+- [What's new · December 2026](docs/whats-new/2026-12.md).
+- Pointers to Deep Dive 9 from Lesson 08 §3, the README (curriculum table, data-engineer path, code grid) and the deep-dives index.
+
+**Refreshed**
+- Freshness pass: [docs/02-working-with-llms.md](docs/02-working-with-llms.md). `claude-sonnet-4-5` (retired 30 Nov 2026) → `claude-sonnet-5-6`; `gpt-4o-mini` (shutdown 14 Jan 2027) → `gpt-6-luna`, OpenAI's named replacement. OpenAI examples now use the Responses API (`responses.create`, `responses.parse(text_format=...)` → `output_parsed`) instead of `client.beta.chat.completions.parse`. Added Claude's GA structured outputs (`messages.parse(output_format=...)` → `parsed_output`; `output_config.format`), a note that Claude 5.6 models always think (read text blocks, budget `max_tokens`), a warning about `temperature` on reasoning models, and structured-output / deprecation links. The Chat Completions example now targets a local Ollama model. The cost example is labelled as illustrative. **Last freshness-checked lesson: `docs/02`** (next: `docs/03`).
+- Code defaults, so nothing breaks on 14 Jan 2027: `OpenAICompatibleLLM` defaults to `gpt-6-luna` and accepts `temperature=None` to omit the parameter. `AnthropicLLM` defaults to `claude-sonnet-5-6`, `max_tokens=4096`, and joins the text blocks (the first block can now be thinking). `api.py`, `examples/03` and `examples/04` now default to `gpt-6-luna`, and `examples/03` no longer sends `temperature`.
+
+**Decisions made unattended**
+- Built the topic as a deep dive (docs/deep-dives/09) because it extends Lesson 08 §3.
+- "Public dataset" requirement: CI can't download data, so the harness reads the real Spider/BIRD JSON formats and the tests use a small dev set written for this repo in BIRD format. Scoring the real BIRD mini-dev / Spider dev is documented and scripted, but not run.
+- Used `sqlite3.set_authorizer` as the engine-level guard instead of adding `sqlglot` as a dependency. sqlglot is mentioned for dialect work only, with no API usage.
+- BIRD's mini-dev README lists only `db_id`/`question`/`evidence`/`SQL`, so the loader treats `difficulty` and `question_id` as optional.
+- Digest window is 23 Nov – 27 Dec (no run happened between 22 Nov and today). Gemini was left out: Google's changelog had no December entries, and the only mention found was Databricks listing "Gemini Helium".
+
+**Skipped / needs attention**
+- `gpt-4o-mini` still appears in prose and snippets in docs/10, Deep Dives 01, 02, 03 and 05. Those are outside this week's rotation and will need updating before the **14 Jan 2027** shutdown, either in their rotation turn or by hand (search the repo for `gpt-4o-mini`).
+- The link checker can't reach most external hosts from the cloud sandbox (reported as warnings). New external links came from this week's research, not from HEAD checks.
+
 ## 2026-11-22 — Weekly update: multi-agent supervisor · refresh 01 · November digest
 
 **Added**

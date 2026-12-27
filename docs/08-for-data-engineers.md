@@ -90,7 +90,7 @@ flowchart LR
     V -->|error| L
     X -->|SQL error| L
 ```
-Key ideas: **RAG over metadata** (table comments, column descriptions, sample queries) when you have hundreds of tables; a **semantic layer**/metric definitions so "revenue" means one thing; **read-only service principal**; row limits; show the SQL to the user. Runnable demo: `python examples/02_text_to_sql_agent.py`; read-only guard: `make_sql_tool` + `test_sql_tool_is_read_only`. Managed versions: Databricks AI/BI Genie, Fabric Copilot / data agents.
+Key ideas: **RAG over metadata** (table comments, column descriptions, sample queries) when you have hundreds of tables; a **semantic layer**/metric definitions so "revenue" means one thing; **read-only service principal**; row limits; show the SQL to the user. Runnable demo: `python examples/02_text_to_sql_agent.py`; read-only guard: `make_sql_tool` + `test_sql_tool_is_read_only`. Managed versions: Databricks AI/BI Genie, Fabric Copilot / data agents. **Going further:** [Deep Dive 9 · Text-to-SQL you can trust](deep-dives/09-text-to-sql.md) builds the semantic layer, schema retrieval, guard and execution-accuracy harness with tests.
 
 ---
 
